@@ -8,7 +8,6 @@ import ExperienceEducation from './components/ExperienceEducation';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
-import CvModal from './components/CvModal';
 
 const sectionIds = ['home', 'about', 'skills', 'projects', 'experience', 'education', 'contact'];
 
@@ -17,7 +16,6 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
-  const [cvModalOpen, setCvModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -85,14 +83,10 @@ export default function App() {
         <div className="orb orb-3" />
       </div>
 
-      <Navbar
-        activeSection={activeSection}
-        scrolled={scrolled}
-        onOpenCvModal={() => setCvModalOpen(true)}
-      />
+      <Navbar activeSection={activeSection} scrolled={scrolled} />
 
       <main>
-        <Hero onOpenCvModal={() => setCvModalOpen(true)} />
+        <Hero />
         <About />
         <Skills />
         <Projects />
@@ -102,7 +96,6 @@ export default function App() {
 
       <Footer />
       <BackToTop visible={showBackToTop} />
-      <CvModal open={cvModalOpen} onClose={() => setCvModalOpen(false)} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
+import { personalInfo } from '../data/portfolioData';
 
 const navItems = [
   { id: 'home', label: 'Home' },
@@ -11,7 +12,7 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ activeSection, scrolled, onOpenCvModal }) {
+export default function Navbar({ activeSection, scrolled }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLinkClick = () => {
@@ -39,14 +40,14 @@ export default function Navbar({ activeSection, scrolled, onOpenCvModal }) {
         </nav>
 
         <div className="nav-actions">
-          <button
-            type="button"
+          <a
+            href={`/${personalInfo.cvFileName}`}
+            download={personalInfo.cvFileName}
             className="btn btn-primary btn-sm btn-cv-desktop"
-            onClick={onOpenCvModal}
           >
             <Download size={16} />
             Download CV
-          </button>
+          </a>
 
           <button
             type="button"
@@ -72,18 +73,16 @@ export default function Navbar({ activeSection, scrolled, onOpenCvModal }) {
               {item.label}
             </a>
           ))}
-          <button
-            type="button"
+          <a
+            href={`/${personalInfo.cvFileName}`}
+            download={personalInfo.cvFileName}
             className="btn btn-primary btn-sm"
             style={{ marginTop: '0.5rem', width: '100%' }}
-            onClick={() => {
-              setMobileOpen(false);
-              onOpenCvModal();
-            }}
+            onClick={() => setMobileOpen(false)}
           >
             <Download size={16} />
             Download CV
-          </button>
+          </a>
         </div>
       )}
     </header>

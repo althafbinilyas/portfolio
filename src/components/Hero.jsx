@@ -39,7 +39,7 @@ print(analyst["skills"])`,
   },
 };
 
-export default function Hero({ onOpenCvModal }) {
+export default function Hero() {
   const [activeTab, setActiveTab] = useState('sql');
   const [showResult, setShowResult] = useState(true);
 
@@ -70,10 +70,14 @@ export default function Hero({ onOpenCvModal }) {
             <a href="#contact" className="btn btn-secondary">
               Contact Me
             </a>
-            <button type="button" className="btn btn-secondary" onClick={onOpenCvModal}>
+            <a
+              href={`/${personalInfo.cvFileName}`}
+              download={personalInfo.cvFileName}
+              className="btn btn-secondary"
+            >
               <Download size={17} />
               Download CV
-            </button>
+            </a>
           </div>
 
           <div className="hero-socials" aria-label="Social links">
