@@ -15,12 +15,15 @@ const sectionIds = ['home', 'about', 'skills', 'projects', 'experience', 'educat
 export default function App() {
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [cvModalOpen, setCvModalOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const y = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
       setScrolled(y > 24);
       setShowBackToTop(y > 420);
 
@@ -37,9 +40,22 @@ export default function App() {
       setActiveSection(current);
     };
 
+    const handleMouseMove = (e) => {
+      const cards = document.querySelectorAll('.glass-card');
+      cards.forEach((card) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+        card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+      });
+    };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
+    window.addEventListener('mousemove', handleMouseMove, { passive: true });
     handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('mousemove', handleMouseMove);
+    };
   }, []);
 
   useEffect(() => {
@@ -61,6 +77,7 @@ export default function App() {
 
   return (
     <>
+      <div className="scroll-progress" style={{ width: `${scrollProgress}%` }} aria-hidden="true" />
       <div className="bg-canvas" aria-hidden="true">
         <div className="bg-grid" />
         <div className="orb orb-1" />

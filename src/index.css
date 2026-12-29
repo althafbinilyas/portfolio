@@ -179,21 +179,59 @@ ul {
   font-size: 1.02rem;
 }
 
-/* Glassmorphism Card */
+/* Glassmorphism Card with Interactive Spotlight */
 .glass-card {
+  position: relative;
   background: var(--bg-card);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-card);
   transition: transform 0.3s ease, border-color 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+  overflow: hidden;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(34, 211, 238, 0.1),
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+}
+
+.glass-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .glass-card:hover {
   border-color: var(--border-strong);
   background: var(--bg-card-hover);
   box-shadow: var(--shadow-card), var(--shadow-glow);
+}
+
+/* Top Scroll Progress Bar */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gradient-primary);
+  z-index: 150;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.6);
 }
 
 /* Buttons */
@@ -1063,4 +1101,162 @@ ul {
   max-width: 460px;
   width: 100%;
   padding: 1.75rem;
+}
+
+/* Interactive Analyst Console (Hero) */
+.console-tabs {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.console-tab {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 6px;
+  color: var(--text-muted);
+  border: 1px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.console-tab:hover {
+  color: var(--text-primary);
+  background: rgba(148, 163, 184, 0.08);
+}
+
+.console-tab.active {
+  color: var(--accent-cyan);
+  background: rgba(34, 211, 238, 0.1);
+  border-color: rgba(34, 211, 238, 0.3);
+}
+
+.console-run-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.console-output {
+  margin-top: 0.9rem;
+  border-radius: var(--radius-md);
+  background: rgba(3, 6, 16, 0.9);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  padding: 0.85rem;
+  animation: fadeSlideIn 0.28s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.output-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+}
+
+.output-table th {
+  text-align: left;
+  color: var(--accent-cyan);
+  padding: 0.3rem 0.4rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.output-table td {
+  color: #cbd5e1;
+  padding: 0.38rem 0.4rem;
+}
+
+/* Skill Sparkline Accent */
+.skill-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 4px;
+  height: 22px;
+}
+
+.skill-bars span {
+  width: 4px;
+  border-radius: 3px;
+  background: linear-gradient(to top, var(--accent-blue), var(--accent-cyan));
+  opacity: 0.65;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.skill-card:hover .skill-bars span {
+  opacity: 1;
+  transform: scaleY(1.15);
+}
+
+/* Interactive Mini Task Demo & SQL Explorer */
+.interactive-demo-box {
+  border-radius: var(--radius-md);
+  background: rgba(3, 6, 16, 0.82);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  padding: 1rem;
+  animation: fadeSlideIn 0.25s ease;
+}
+
+.mini-task-input-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.mini-task-input {
+  flex: 1;
+  padding: 0.48rem 0.75rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+}
+
+.mini-task-input:focus {
+  outline: none;
+  border-color: var(--accent-cyan);
+}
+
+.mini-filter-row {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.mini-task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  max-height: 155px;
+  overflow-y: auto;
+}
+
+.mini-task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.65rem;
+  border-radius: 8px;
+  background: rgba(15, 23, 42, 0.65);
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  font-size: 0.84rem;
+}
+
+.mini-task-item.done span {
+  text-decoration: line-through;
+  color: var(--text-muted);
 }

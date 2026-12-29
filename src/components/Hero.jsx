@@ -1,7 +1,50 @@
-import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, Download, Github, Linkedin, Mail, Play, Sparkles, Terminal } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
+const consoleSnippets = {
+  sql: {
+    label: 'profile.sql',
+    code: `SELECT full_name, role, education, internship
+FROM data_analysts
+WHERE full_name = 'Althaf Bin Ilyas'
+  AND status = 'Open to Work';`,
+    rows: [
+      { col1: 'Althaf Bin Ilyas', col2: 'Aspiring Data Analyst', col3: 'BCA (2026)', col4: 'Febno (3 Mo)' },
+    ],
+    headers: ['full_name', 'role', 'education', 'internship'],
+  },
+  python: {
+    label: 'skills.py',
+    code: `analyst = {
+    "name": "Althaf Bin Ilyas",
+    "skills": ["Excel", "SQL (Beginner)", "Power BI (Beginner)", "Python"],
+    "goal": "Turning Data Into Insights"
+}
+print(analyst["skills"])`,
+    rows: [
+      { col1: 'Microsoft Excel', col2: 'SQL', col3: 'Power BI', col4: 'Python' },
+    ],
+    headers: ['tool_1', 'tool_2', 'tool_3', 'tool_4'],
+  },
+  excel: {
+    label: 'summary.xlsx',
+    code: `=IF(AND(Degree="BCA 2026", Internship="3 Months"),
+    "Ready for Entry-Level Data Analyst Role",
+    "Learning & Growing")`,
+    rows: [
+      { col1: 'BCA 2026', col2: 'Febno Technologies', col3: 'Calicut, Kerala', col4: 'Ready' },
+    ],
+    headers: ['degree', 'company', 'location', 'status'],
+  },
+};
+
 export default function Hero({ onOpenCvModal }) {
+  const [activeTab, setActiveTab] = useState('sql');
+  const [showResult, setShowResult] = useState(true);
+
+  const current = consoleSnippets[activeTab];
+
   return (
     <section id="home" className="hero">
       <div className="container hero-grid">
@@ -59,14 +102,31 @@ export default function Hero({ onOpenCvModal }) {
           </div>
         </div>
 
-        <aside className="glass-card analytics-panel" aria-label="Profile analytics summary">
+        <aside className="glass-card analytics-panel" aria-label="Interactive Data Analyst Console">
           <div className="panel-topbar">
             <div className="panel-dots" aria-hidden="true">
               <span />
               <span />
               <span />
             </div>
-            <span className="panel-tag">analyst_profile.sql</span>
+
+            <div className="console-tabs" role="tablist" aria-label="Analyst tool view">
+              {Object.entries(consoleSnippets).map(([key, item]) => (
+                <button
+                  key={key}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === key}
+                  className={`console-tab ${activeTab === key ? 'active' : ''}`}
+                  onClick={() => {
+                    setActiveTab(key);
+                    setShowResult(true);
+                  }}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className="kpi-grid">
@@ -88,23 +148,60 @@ export default function Hero({ onOpenCvModal }) {
             </div>
           </div>
 
-          <div className="code-preview">
-            <code>
-              <span className="code-kw">SELECT</span> full_name, role, education
-              <br />
-              <span className="code-kw">FROM</span> candidates
-              <br />
-              <span className="code-kw">WHERE</span> name ={' '}
-              <span className="code-str">&apos;Althaf Bin Ilyas&apos;</span>
-              <br />
-              &nbsp;&nbsp;<span className="code-kw">AND</span> ready_to_learn ={' '}
-              <span className="code-str">TRUE</span>;
-            </code>
+          <pre className="code-preview" style={{ margin: 0 }}>
+            <code>{current.code}</code>
+          </pre>
+
+          <div className="console-run-row">
+            <span
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.4rem',
+                fontSize: '0.78rem',
+                color: 'var(--text-muted)',
+              }}
+            >
+              <Terminal size={14} color="var(--accent-cyan)" />
+              Interactive Analyst Console
+            </span>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              onClick={() => setShowResult((prev) => !prev)}
+            >
+              <Play size={13} />
+              {showResult ? 'Hide Output' : 'Run Query'}
+            </button>
           </div>
+
+          {showResult && (
+            <div className="console-output">
+              <table className="output-table">
+                <thead>
+                  <tr>
+                    {current.headers.map((h) => (
+                      <th key={h}>{h}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {current.rows.map((r, idx) => (
+                    <tr key={idx}>
+                      <td>{r.col1}</td>
+                      <td>{r.col2}</td>
+                      <td>{r.col3}</td>
+                      <td>{r.col4}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
 
           <div
             style={{
-              marginTop: '1rem',
+              marginTop: '0.95rem',
               display: 'flex',
               alignItems: 'center',
               gap: '0.5rem',
