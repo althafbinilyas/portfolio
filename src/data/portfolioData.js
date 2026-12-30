@@ -12,10 +12,11 @@ export const personalInfo = {
 };
 
 export const aboutContent = {
-  summary:
-    'I am a Bachelor of Computer Applications (BCA) graduate (2026) with a keen interest in data analytics and turning raw information into clear, structured insights. Through my academic background in computer applications and a 3-month internship at Febno Technologies in Calicut, Kerala, I have built a practical mindset for problem-solving and working with structured workflows.',
-  learningMindset:
-    'I am actively strengthening my skills in Microsoft Excel, SQL, Power BI, and Python, and I am eager to learn new analytical tools, data visualization techniques, and industry best practices in an entry-level Data Analyst role.',
+  paragraphs: [
+    'I am a BCA graduate (2026) with a strong interest in Data Analytics and turning raw data into meaningful insights.',
+    'I completed a 3-month internship at Febno Technologies, Calicut, where I gained professional exposure. I am building my knowledge of Microsoft Excel, SQL, Power BI, and Python.',
+    'I enjoy working with data, learning analytical techniques, and developing my problem-solving skills. My goal is to grow as a Data Analyst and contribute to data-driven decision-making.',
+  ],
   highlights: [
     { label: 'Degree', value: 'BCA (2026)' },
     { label: 'Internship', value: '3 Months' },

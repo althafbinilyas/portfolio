@@ -18,8 +18,11 @@ export default function About() {
 
         <div className="about-grid">
           <div className="glass-card about-card">
-            <p className="about-text">{aboutContent.summary}</p>
-            <p className="about-text">{aboutContent.learningMindset}</p>
+            {aboutContent.paragraphs.map((text, index) => (
+              <p key={index} className="about-text">
+                {text}
+              </p>
+            ))}
           </div>
 
           <div className="glass-card highlights-card">
