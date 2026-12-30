@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -16,6 +16,12 @@ export default function App() {
   const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
+  const manualLockUntilRef = useRef(0);
+
+  const handleSelectSection = (id) => {
+    setActiveSection(id);
+    manualLockUntilRef.current = Date.now() + 700;
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,14 +31,30 @@ export default function App() {
       setScrolled(y > 24);
       setShowBackToTop(y > 420);
 
+      if (Date.now() < manualLockUntilRef.current) {
+        return;
+      }
+
+      if (window.innerHeight + y >= document.documentElement.scrollHeight - 24) {
+        setActiveSection('contact');
+        return;
+      }
+
+      const expEl = document.getElementById('experience');
+      const expTop = expEl ? expEl.getBoundingClientRect().top : null;
+      const triggerOffset = 150;
+
       let current = 'home';
       for (const id of sectionIds) {
         const el = document.getElementById(id);
-        if (el) {
-          const top = el.offsetTop - 130;
-          if (y >= top) {
-            current = id;
-          }
+        if (!el) continue;
+        const rect = el.getBoundingClientRect();
+        // On desktop, Experience and Education sit side-by-side at the same Y position
+        if (id === 'education' && expTop !== null && Math.abs(rect.top - expTop) < 20) {
+          continue;
+        }
+        if (rect.top <= triggerOffset) {
+          current = id;
         }
       }
       setActiveSection(current);
@@ -83,7 +105,11 @@ export default function App() {
         <div className="orb orb-3" />
       </div>
 
-      <Navbar activeSection={activeSection} scrolled={scrolled} />
+      <Navbar
+        activeSection={activeSection}
+        scrolled={scrolled}
+        onSelectSection={handleSelectSection}
+      />
 
       <main>
         <Hero />

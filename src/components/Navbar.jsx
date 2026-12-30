@@ -12,11 +12,14 @@ const navItems = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ activeSection, scrolled }) {
+export default function Navbar({ activeSection, scrolled, onSelectSection }) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const handleLinkClick = () => {
+  const handleLinkClick = (id) => {
     setMobileOpen(false);
+    if (onSelectSection) {
+      onSelectSection(id);
+    }
   };
 
   return (
@@ -33,6 +36,7 @@ export default function Navbar({ activeSection, scrolled }) {
               key={item.id}
               href={`#${item.id}`}
               className={`nav-link ${activeSection === item.id ? 'active' : ''}`}
+              onClick={() => handleLinkClick(item.id)}
             >
               {item.label}
             </a>
@@ -68,7 +72,7 @@ export default function Navbar({ activeSection, scrolled }) {
               key={item.id}
               href={`#${item.id}`}
               className={activeSection === item.id ? 'active' : ''}
-              onClick={handleLinkClick}
+              onClick={() => handleLinkClick(item.id)}
             >
               {item.label}
             </a>

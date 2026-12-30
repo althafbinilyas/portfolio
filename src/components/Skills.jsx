@@ -1,4 +1,4 @@
-import { BarChart3, Code2, Database, FileSpreadsheet, Layers } from 'lucide-react';
+import { BarChart3, BrainCircuit, Code2, Database, FileSpreadsheet, Layers } from 'lucide-react';
 import { skillsData } from '../data/portfolioData';
 
 const iconMap = {
@@ -6,14 +6,10 @@ const iconMap = {
   sql: Database,
   powerbi: BarChart3,
   python: Code2,
+  ml: BrainCircuit,
 };
 
-const sparkHeights = {
-  excel: [10, 16, 13, 20, 17],
-  sql: [8, 14, 11, 16, 13],
-  powerbi: [9, 13, 17, 14, 19],
-  python: [11, 15, 18, 14, 21],
-};
+const barHeights = [8, 12, 15, 18, 22];
 
 export default function Skills() {
   return (
@@ -26,14 +22,15 @@ export default function Skills() {
           </span>
           <h2 className="section-title">Analytical Toolkit</h2>
           <p className="section-subtitle">
-            Core tools and technologies I use to organize, query, and present data clearly.
+            Core tools and technologies I use to organize, query, analyze, and model data.
           </p>
         </div>
 
         <div className="skills-grid">
           {skillsData.map((skill) => {
             const IconComponent = iconMap[skill.id] || Layers;
-            const bars = sparkHeights[skill.id] || [10, 14, 18, 12, 16];
+            const isAdvanced = skill.level === 'Advanced';
+            const activeBars = isAdvanced ? 5 : 3;
 
             return (
               <article key={skill.id} className="glass-card skill-card">
@@ -42,12 +39,26 @@ export default function Skills() {
                     <IconComponent size={22} />
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
-                    <div className="skill-bars" aria-hidden="true">
-                      {bars.map((h, i) => (
-                        <span key={i} style={{ height: `${h}px` }} />
+                    <div
+                      className="skill-bars"
+                      aria-label={`Proficiency level: ${skill.level}`}
+                      title={skill.level}
+                    >
+                      {barHeights.map((h, i) => (
+                        <span
+                          key={i}
+                          className={i < activeBars ? 'bar-active' : 'bar-muted'}
+                          style={{ height: `${h}px` }}
+                        />
                       ))}
                     </div>
-                    <span className="skill-badge">{skill.level}</span>
+                    <span
+                      className={`skill-badge ${
+                        isAdvanced ? 'badge-advanced' : 'badge-intermediate'
+                      }`}
+                    >
+                      {skill.level}
+                    </span>
                   </div>
                 </div>
 

@@ -692,7 +692,7 @@ ul {
 /* Skills Section */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 1.35rem;
 }
 
@@ -734,6 +734,18 @@ ul {
   background: rgba(59, 130, 246, 0.14);
   border: 1px solid rgba(59, 130, 246, 0.3);
   color: #93c5fd;
+}
+
+.skill-badge.badge-advanced {
+  background: rgba(34, 211, 238, 0.14);
+  border-color: rgba(34, 211, 238, 0.38);
+  color: #67e8f9;
+}
+
+.skill-badge.badge-intermediate {
+  background: rgba(99, 102, 241, 0.16);
+  border-color: rgba(129, 140, 248, 0.38);
+  color: #c7d2fe;
 }
 
 .skill-name {
@@ -1190,11 +1202,16 @@ ul {
   width: 4px;
   border-radius: 3px;
   background: linear-gradient(to top, var(--accent-blue), var(--accent-cyan));
-  opacity: 0.65;
+  opacity: 0.85;
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.skill-card:hover .skill-bars span {
+.skill-bars span.bar-muted {
+  background: rgba(148, 163, 184, 0.22);
+  opacity: 0.55;
+}
+
+.skill-card:hover .skill-bars span.bar-active {
   opacity: 1;
   transform: scaleY(1.15);
 }

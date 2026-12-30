@@ -18,12 +18,12 @@ WHERE full_name = 'Althaf Bin Ilyas'
     label: 'skills.py',
     code: `analyst = {
     "name": "Althaf Bin Ilyas",
-    "skills": ["Excel", "SQL (Beginner)", "Power BI (Beginner)", "Python"],
+    "skills": ["Excel", "SQL", "Power BI", "Python", "Machine Learning"],
     "goal": "Turning Data Into Insights"
 }
 print(analyst["skills"])`,
     rows: [
-      { col1: 'Microsoft Excel', col2: 'SQL', col3: 'Power BI', col4: 'Python' },
+      { col1: 'Excel (Adv)', col2: 'SQL (Adv)', col3: 'Power BI & Python', col4: 'ML (Interm)' },
     ],
     headers: ['tool_1', 'tool_2', 'tool_3', 'tool_4'],
   },
