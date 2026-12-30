@@ -3,7 +3,7 @@ export const personalInfo = {
   title: 'Aspiring Data Analyst',
   headline: 'Aspiring Data Analyst | Turning Data Into Insights',
   shortIntro:
-    'Bachelor of Computer Applications (BCA, 2026) graduate with hands-on internship experience at Febno Technologies and a strong foundation in Excel, SQL, Power BI, and Python.',
+    'BCA graduate (2026) with 3 months of internship experience at Febno Technologies. Familiar with Excel, SQL, Power BI, and Python, with an interest in data cleaning, analysis, and visualization. Passionate about turning raw data into meaningful insights and continuously developing my analytical skills.',
   email: 'althafpannur41@gmail.com',
   github: 'https://github.com/althafbinilyas',
   linkedin: 'https://www.linkedin.com/in/althaf-bin-ilyas-pk-aa8a67393/',
