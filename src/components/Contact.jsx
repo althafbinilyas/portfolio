@@ -58,7 +58,8 @@ export default function Contact() {
     setSubmitError('');
     setIsSubmitting(true);
 
-    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY;
+    const web3FormsKey =
+      import.meta.env.VITE_WEB3FORMS_KEY || 'b3b50da6-cda5-4ed9-b634-06c1268f83fa';
 
     if (!web3FormsKey) {
       setSubmitted(false);
