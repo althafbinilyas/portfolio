@@ -58,27 +58,42 @@ export default function Contact() {
     setSubmitError('');
     setIsSubmitting(true);
 
+    const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY;
+
+    if (!web3FormsKey) {
+      // Fallback to pre-filled mailto when no email API key is configured
+      const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
+        form.subject.trim()
+      )}&body=${encodeURIComponent(
+        `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
+      )}`;
+      window.location.href = mailtoUrl;
+      setSubmitted(true);
+      setIsSubmitting(false);
+      return;
+    }
+
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
         body: JSON.stringify({
+          access_key: web3FormsKey,
           name: form.name.trim(),
           email: form.email.trim(),
-          subject: form.subject.trim(),
+          subject: `Portfolio Contact: ${form.subject.trim()}`,
           message: form.message.trim(),
-          _subject: `Portfolio Contact: ${form.subject.trim()}`,
-          _replyto: form.email.trim(),
-          _template: 'table',
+          from_name: form.name.trim(),
+          replyto: form.email.trim(),
         }),
       });
 
       const data = await response.json().catch(() => ({}));
 
-      if (!response.ok || data.success === 'false' || data.success === false) {
+      if (!response.ok || !data.success) {
         throw new Error(data.message || 'Unable to send message right now.');
       }
 
