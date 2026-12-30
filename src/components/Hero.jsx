@@ -1,5 +1,15 @@
 import { useState } from 'react';
-import { ArrowRight, Download, Github, Linkedin, Mail, Play, Sparkles, Terminal } from 'lucide-react';
+import {
+  Activity,
+  ArrowRight,
+  Download,
+  Github,
+  Linkedin,
+  Mail,
+  Play,
+  Sparkles,
+  Terminal,
+} from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 const consoleSnippets = {
@@ -39,6 +49,15 @@ print(analyst["skills"])`,
   },
 };
 
+const heroTechStack = [
+  'Microsoft Excel',
+  'SQL',
+  'Power BI',
+  'Python',
+  'Machine Learning',
+  'React & Vite',
+];
+
 export default function Hero() {
   const [activeTab, setActiveTab] = useState('sql');
   const [showResult, setShowResult] = useState(true);
@@ -49,20 +68,20 @@ export default function Hero() {
     <section id="home" className="hero">
       <div className="container hero-grid">
         <div className="hero-content">
-          <div className="hero-status">
+          <div className="hero-status hero-anim hero-delay-1">
             <span className="status-dot" aria-hidden="true" />
             <span>Open to Entry-Level Data Analyst Roles</span>
           </div>
 
-          <h1 className="hero-greeting">
+          <h1 className="hero-greeting hero-anim hero-delay-2">
             Hi, I&apos;m <span className="gradient-text">{personalInfo.fullName}</span>
           </h1>
 
-          <p className="hero-headline">{personalInfo.headline}</p>
+          <p className="hero-headline hero-anim hero-delay-3">{personalInfo.headline}</p>
 
-          <p className="hero-intro">{personalInfo.shortIntro}</p>
+          <p className="hero-intro hero-anim hero-delay-4">{personalInfo.shortIntro}</p>
 
-          <div className="hero-cta">
+          <div className="hero-cta hero-anim hero-delay-5">
             <a href="#projects" className="btn btn-primary">
               View My Projects
               <ArrowRight size={18} />
@@ -80,7 +99,7 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="hero-socials" aria-label="Social links">
+          <div className="hero-socials hero-anim hero-delay-6" aria-label="Social links">
             <a
               href={personalInfo.github}
               target="_blank"
@@ -104,9 +123,20 @@ export default function Hero() {
               Email
             </a>
           </div>
+
+          <div className="hero-tech-strip hero-anim hero-delay-6" aria-label="Core technologies">
+            {heroTechStack.map((tech) => (
+              <span key={tech} className="hero-tech-chip">
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
 
-        <aside className="glass-card analytics-panel" aria-label="Interactive Data Analyst Console">
+        <aside
+          className="glass-card analytics-panel hero-anim hero-delay-3"
+          aria-label="Interactive Data Analyst Console"
+        >
           <div className="panel-topbar">
             <div className="panel-dots" aria-hidden="true">
               <span />
@@ -133,6 +163,43 @@ export default function Hero() {
             </div>
           </div>
 
+          <div className="hero-chart-box" aria-hidden="true">
+            <div className="hero-chart-header">
+              <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.35rem', color: 'var(--accent-cyan)' }}>
+                <Activity size={13} />
+                analytics_pipeline.view
+              </span>
+              <span>Clean &rarr; Query &rarr; Visualize</span>
+            </div>
+            <svg viewBox="0 0 360 54" width="100%" height="54" fill="none">
+              <defs>
+                <linearGradient id="heroAreaGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#22d3ee" stopOpacity="0.28" />
+                  <stop offset="100%" stopColor="#22d3ee" stopOpacity="0" />
+                </linearGradient>
+                <linearGradient id="heroStrokeGrad" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stopColor="#22d3ee" />
+                  <stop offset="55%" stopColor="#3b82f6" />
+                  <stop offset="100%" stopColor="#6366f1" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M 8 44 C 52 40, 74 26, 114 30 C 154 34, 182 14, 224 18 C 266 22, 304 8, 352 10 L 352 52 L 8 52 Z"
+                fill="url(#heroAreaGrad)"
+              />
+              <path
+                className="chart-line-path"
+                d="M 8 44 C 52 40, 74 26, 114 30 C 154 34, 182 14, 224 18 C 266 22, 304 8, 352 10"
+                stroke="url(#heroStrokeGrad)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              <circle cx="114" cy="30" r="3.2" fill="#22d3ee" />
+              <circle cx="224" cy="18" r="3.2" fill="#3b82f6" />
+              <circle cx="352" cy="10" r="3.8" fill="#22d3ee" />
+            </svg>
+          </div>
+
           <div className="kpi-grid">
             <div className="kpi-box">
               <div className="kpi-label">Education</div>
@@ -147,8 +214,8 @@ export default function Hero() {
               <div className="kpi-value">Excel · SQL · BI</div>
             </div>
             <div className="kpi-box">
-              <div className="kpi-label">Language</div>
-              <div className="kpi-value">Python</div>
+              <div className="kpi-label">Language &amp; ML</div>
+              <div className="kpi-value">Python · ML</div>
             </div>
           </div>
 
