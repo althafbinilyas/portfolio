@@ -61,14 +61,10 @@ export default function Contact() {
     const web3FormsKey = import.meta.env.VITE_WEB3FORMS_KEY;
 
     if (!web3FormsKey) {
-      // Fallback to pre-filled mailto when no email API key is configured
-      const mailtoUrl = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-        form.subject.trim()
-      )}&body=${encodeURIComponent(
-        `Name: ${form.name.trim()}\nEmail: ${form.email.trim()}\n\n${form.message.trim()}`
-      )}`;
-      window.location.href = mailtoUrl;
-      setSubmitted(true);
+      setSubmitted(false);
+      setSubmitError(
+        'Direct email delivery is not configured yet. Please add your Web3Forms access key (VITE_WEB3FORMS_KEY).'
+      );
       setIsSubmitting(false);
       return;
     }
