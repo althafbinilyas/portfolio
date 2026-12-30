@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2, Github, Linkedin, Mail, Send } from 'lucide-react';
+import { AlertCircle, CheckCircle2, Github, Linkedin, Loader2, Mail, Send } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
 
 const initialForm = {
@@ -12,7 +12,9 @@ const initialForm = {
 export default function Contact() {
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
 
   const validate = () => {
     const nextErrors = {};
@@ -38,9 +40,12 @@ export default function Contact() {
     if (errors[name]) {
       setErrors((prev) => ({ ...prev, [name]: undefined }));
     }
+    if (submitError) {
+      setSubmitError('');
+    }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const validationErrors = validate();
     if (Object.keys(validationErrors).length > 0) {
@@ -50,9 +55,51 @@ export default function Contact() {
     }
 
     setErrors({});
-    setSubmitted(true);
-    setForm(initialForm);
+    setSubmitError('');
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch(`https://formsubmit.co/ajax/${personalInfo.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          subject: form.subject.trim(),
+          message: form.message.trim(),
+          _subject: `Portfolio Contact: ${form.subject.trim()}`,
+          _replyto: form.email.trim(),
+          _template: 'table',
+        }),
+      });
+
+      const data = await response.json().catch(() => ({}));
+
+      if (!response.ok || data.success === 'false' || data.success === false) {
+        throw new Error(data.message || 'Unable to send message right now.');
+      }
+
+      setSubmitted(true);
+      setForm(initialForm);
+    } catch (err) {
+      setSubmitted(false);
+      setSubmitError(
+        err.message ||
+          'Could not deliver via form service. Please use the direct Email button to send your message.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
+
+  const fallbackMailto = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
+    form.subject || 'Portfolio Inquiry'
+  )}&body=${encodeURIComponent(
+    `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
+  )}`;
 
   return (
     <section id="contact" className="section">
@@ -135,14 +182,31 @@ export default function Contact() {
               <div className="form-success" role="status">
                 <CheckCircle2 size={18} />
                 <span>
-                  Thank you! Your message has been validated. You can also email directly at{' '}
+                  Message sent successfully! Your name, email, and message have been delivered to{' '}
+                  <strong>{personalInfo.email}</strong>.
+                </span>
+              </div>
+            )}
+
+            {submitError && (
+              <div
+                className="form-success"
+                role="alert"
+                style={{
+                  background: 'rgba(248, 113, 113, 0.12)',
+                  borderColor: 'rgba(248, 113, 113, 0.35)',
+                  color: '#fca5a5',
+                }}
+              >
+                <AlertCircle size={18} />
+                <span>
+                  {submitError}{' '}
                   <a
-                    href={`mailto:${personalInfo.email}`}
+                    href={fallbackMailto}
                     style={{ textDecoration: 'underline', fontWeight: 600 }}
                   >
-                    {personalInfo.email}
+                    Open in Email App
                   </a>
-                  .
                 </span>
               </div>
             )}
@@ -160,6 +224,7 @@ export default function Contact() {
                   placeholder="Your name"
                   value={form.name}
                   onChange={handleChange}
+                  disabled={isSubmitting}
                 />
                 {errors.name && <p className="form-error">{errors.name}</p>}
               </div>
@@ -176,6 +241,7 @@ export default function Contact() {
                   placeholder="you@example.com"
                   value={form.email}
                   onChange={handleChange}
+                  disabled={isSubmitting}
                 />
                 {errors.email && <p className="form-error">{errors.email}</p>}
               </div>
@@ -192,6 +258,7 @@ export default function Contact() {
                   placeholder="Data Analyst Opportunity"
                   value={form.subject}
                   onChange={handleChange}
+                  disabled={isSubmitting}
                 />
                 {errors.subject && <p className="form-error">{errors.subject}</p>}
               </div>
@@ -208,13 +275,19 @@ export default function Contact() {
                   placeholder="Write your message here..."
                   value={form.message}
                   onChange={handleChange}
+                  disabled={isSubmitting}
                 />
                 {errors.message && <p className="form-error">{errors.message}</p>}
               </div>
 
-              <button type="submit" className="btn btn-primary" style={{ width: '100%' }}>
-                <Send size={16} />
-                Send Message
+              <button
+                type="submit"
+                className="btn btn-primary"
+                style={{ width: '100%', opacity: isSubmitting ? 0.75 : 1 }}
+                disabled={isSubmitting}
+              >
+                {isSubmitting ? <Loader2 size={16} /> : <Send size={16} />}
+                {isSubmitting ? 'Sending Message...' : 'Send Message'}
               </button>
             </form>
           </div>
